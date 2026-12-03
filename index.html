@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Plan study sessions, track progress, focus with a timer and count down to exams.">
+  <title>Students Study Plan</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="#home" class="brand">
+      <img src="assets/icons/logo.svg" alt="" width="34" height="34">
+      <span>Study Plan</span>
+    </a>
+    <button id="menuBtn" class="btn ghost menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav">
+      <a href="#planner">Planner</a>
+      <a href="#timer">Focus Timer</a>
+      <a href="#exams">Exams</a>
+      <a href="#tips">Tips</a>
+      <button id="themeBtn" class="btn ghost" type="button">Dark mode</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div>
+        <h1>Plan your study. Reach your goals.</h1>
+        <p>Organise subjects, track what you have finished and stay ready for every exam.</p>
+        <a href="#planner" class="btn">Start planning</a>
+      </div>
+      <img src="assets/images/hero.svg" alt="A laptop with a study checklist, books, a mug and a clock" width="480" height="360">
+    </section>
+
+    <section class="stats" aria-label="Your progress">
+      <article class="card"><strong id="statTotal">0</strong><span>Total tasks</span></article>
+      <article class="card"><strong id="statDone">0</strong><span>Completed</span></article>
+      <article class="card"><strong id="statHours">0</strong><span>Hours pending</span></article>
+      <article class="card">
+        <strong id="statPercent">0%</strong><span>Progress</span>
+        <progress id="progressBar" max="100" value="0" aria-label="Completion progress"></progress>
+      </article>
+    </section>
+
+    <section id="planner">
+      <h2>Study Planner</h2>
+      <form id="taskForm" class="card form">
+        <label>Subject
+          <input id="subject" type="text" maxlength="40" placeholder="e.g. Mathematics" required>
+        </label>
+        <label>Topic
+          <input id="topic" type="text" maxlength="80" placeholder="e.g. Quadratic equations" required>
+        </label>
+        <label>Date
+          <input id="date" type="date" required>
+        </label>
+        <label>Hours
+          <input id="hours" type="number" min="0.5" max="12" step="0.5" value="1" required>
+        </label>
+        <label>Priority
+          <select id="priority">
+            <option>High</option>
+            <option selected>Medium</option>
+            <option>Low</option>
+          </select>
+        </label>
+        <button class="btn" type="submit">Add task</button>
+      </form>
+
+      <div class="filters" role="group" aria-label="Filter tasks">
+        <button class="chip active" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="chip" type="button" data-filter="today" aria-pressed="false">Today</button>
+        <button class="chip" type="button" data-filter="pending" aria-pressed="false">Pending</button>
+        <button class="chip" type="button" data-filter="done" aria-pressed="false">Completed</button>
+      </div>
+      <ul id="taskList" class="list"></ul>
+      <p id="emptyTasks" class="empty">No tasks to show.</p>
+    </section>
+
+    <section id="timer">
+      <h2>Focus Timer</h2>
+      <div class="card timer">
+        <div class="filters" role="group" aria-label="Timer mode">
+          <button class="chip mode active" type="button" data-minutes="25" aria-pressed="true">Focus 25</button>
+          <button class="chip mode" type="button" data-minutes="5" aria-pressed="false">Short break 5</button>
+          <button class="chip mode" type="button" data-minutes="15" aria-pressed="false">Long break 15</button>
+        </div>
+        <div id="clock" class="clock" role="timer">25:00</div>
+        <p id="timerMsg" aria-live="polite">Ready when you are.</p>
+        <button id="startBtn" class="btn" type="button">Start</button>
+        <button id="resetBtn" class="btn ghost" type="button">Reset</button>
+      </div>
+    </section>
+
+    <section id="exams">
+      <h2>Exam Countdown</h2>
+      <form id="examForm" class="card form">
+        <label>Exam name
+          <input id="examName" type="text" maxlength="50" placeholder="e.g. Physics final" required>
+        </label>
+        <label>Exam date
+          <input id="examDate" type="date" required>
+        </label>
+        <button class="btn" type="submit">Add exam</button>
+      </form>
+      <ul id="examList" class="grid"></ul>
+      <p id="emptyExams" class="empty">No exams added.</p>
+    </section>
+
+    <section id="tips">
+      <h2>Study Tips</h2>
+      <div class="grid">
+        <article class="card"><h3>Active recall</h3><p>Close the book and write down what you remember, then check it.</p></article>
+        <article class="card"><h3>Spaced revision</h3><p>Revisit a topic after one day, a few days and a week.</p></article>
+        <article class="card"><h3>Take breaks</h3><p>Short breaks between focus sessions help you stay attentive.</p></article>
+        <article class="card"><h3>Sleep well</h3><p>A good night's sleep helps your memory more than late cramming.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <noscript><p class="empty">Please enable JavaScript to use the planner.</p></noscript>
+  <footer>Students Study Plan. Your data is saved only in this browser.</footer>
+  <script src="script.js"></script>
+</body>
+</html>
